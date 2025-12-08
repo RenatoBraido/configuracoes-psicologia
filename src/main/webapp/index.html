@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Configurações</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Inter&family=Roboto&family=Open+Sans&family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="logo_fasicomercio_azul.png" alt="Logo do Sistema" id="logo-preview">
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#">Pacientes</a>
+            <a href="#">Agenda</a>
+            <a href="#">Sessões</a>
+            <a href="#">Financeiro</a>
+            <a href="#">Documentos</a>
+            <a href="#">Relatórios</a>
+            <a href="#" class="active">Configurações</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <header class="header">
+            <h1>Configurações</h1>
+            <div class="dark-mode-switch">
+                <span>☀️</span>
+                <label class="switch">
+                    <input type="checkbox" id="modo-escuro">
+                    <span class="slider round"></span>
+                </label>
+                <span>🌙</span>
+            </div>
+        </header>
+
+        <form>
+            <main class="settings-area">
+
+                <h2>Usuário</h2>
+                <div class="user-area">
+                    <label for="usuario">Nome do usuário:</label>
+                    <input type="text" id="usuario" name="usuario" placeholder="Digite seu nome" required>
+                </div>
+
+                <h2>Cor do sistema</h2>
+                <div class="color-options">
+                    <input type="radio" id="color1" name="cor" value="#A0E7E5"><label for="color1" style="background-color: #A0E7E5;"></label>
+                    <input type="radio" id="color2" name="cor" value="#FBE7C6"><label for="color2" style="background-color: #FBE7C6;"></label>
+                    <input type="radio" id="color3" name="cor" value="#B4F8C8"><label for="color3" style="background-color: #B4F8C8;"></label>
+                    <input type="radio" id="color4" name="cor" value="#F3B0C3"><label for="color4" style="background-color: #F3B0C3;"></label>
+                    <input type="radio" id="color5" name="cor" value="#D6CADD"><label for="color5" style="background-color: #D6CADD;"></label>
+                    <label for="cor-customizada" class="color-picker-label">+</label>
+                    <input type="color" id="cor-customizada" name="cor_customizada" value="#3498db">
+                </div>
+
+                <h2>Tipografia</h2>
+                <div class="typo-options">
+                    <input type="radio" id="font1" name="tipografia" value="Montserrat"><label for="font1">Montserrat</label>
+                    <input type="radio" id="font2" name="tipografia" value="Inter"><label for="font2">Inter</label>
+                    <input type="radio" id="font3" name="tipografia" value="Roboto"><label for="font3">Roboto</label>
+                    <input type="radio" id="font4" name="tipografia" value="Open Sans"><label for="font4">Open Sans</label>
+                    <input type="radio" id="font5" name="tipografia" value="Poppins"><label for="font5">Poppins</label>
+                </div>
+
+                <h2>Tamanho do texto</h2>
+                <div class="font-size-options">
+                    <input type="radio" id="size1" name="tamanho_texto" value="pequeno"><label for="size1">Pequeno</label>
+                    <input type="radio" id="size2" name="tamanho_texto" value="medio" checked><label for="size2">Médio</label>
+                    <input type="radio" id="size3" name="tamanho_texto" value="grande"><label for="size3">Grande</label>
+                </div>
+
+                <h2>Idioma do sistema</h2>
+                <div class="language-options">
+                    <input type="radio" id="lang-pt" name="idioma" value="pt" checked><label for="lang-pt">Português</label>
+                    <input type="radio" id="lang-en" name="idioma" value="en"><label for="lang-en">English</label>
+                    <input type="radio" id="lang-es" name="idioma" value="es"><label for="lang-es">Español</label>
+                </div>
+
+                <h2>Logo do sistema</h2>
+                <div class="logo-upload-area">
+                    <img src="" alt="Preview da Logo" id="logo-upload-preview">
+                    <label for="logo-upload" class="upload-button">Escolher Imagem</label>
+                    <input type="file" id="logo-upload" name="imagem" accept="image/*">
+                    <span>PNG/JPG até 1MB</span>
+                </div>
+
+                <button type="submit">Salvar Alterações</button>
+            </main>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

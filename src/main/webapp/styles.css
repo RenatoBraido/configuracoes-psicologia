@@ -1,0 +1,170 @@
+/* ---- Reset e Variáveis Globais ---- */
+:root {
+    --cor-tema: #3498db;
+    --cor-fundo: #f4f7f6;
+    --cor-texto: #333;
+    --cor-container: #ffffff;
+    --cor-borda: #e0e0e0;
+    --font-principal: 'Montserrat', sans-serif;
+    --font-size: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--font-principal);
+    font-size: var(--font-size);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* ---- Estrutura Principal ---- */
+.app-container { display: flex; height: 100vh; }
+.sidebar { width: 250px; background-color: var(--cor-tema); color: white; padding: 20px; display: flex; flex-direction: column; transition: background-color 0.3s; }
+.sidebar-header { text-align: center; margin-bottom: 30px; }
+
+/* --- MUDANÇA AQUI: Removido o fundo branco da logo --- */
+#logo-preview {
+    max-width: 180px; /* Aumentei um pouco pois não tem mais padding */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    /* background-color: white;  <-- REMOVIDO */
+    /* padding: 10px;            <-- REMOVIDO */
+    /* border-radius: 8px;       <-- REMOVIDO */
+}
+
+.sidebar-nav a { display: block; color: white; text-decoration: none; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+.sidebar-nav a:hover, .sidebar-nav a.active { background-color: rgba(255, 255, 255, 0.2); }
+.main-content { flex-grow: 1; display: flex; flex-direction: column; }
+.header { background-color: var(--cor-container); padding: 20px 30px; border-bottom: 1px solid var(--cor-borda); display: flex; justify-content: space-between; align-items: center; }
+.settings-area { padding: 30px; overflow-y: auto; }
+
+/* ---- Títulos ---- */
+h1 { font-size: 24px; }
+h2 { font-size: 18px; margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid var(--cor-borda); padding-bottom: 10px; }
+
+/* ---- Switch Modo Escuro ---- */
+.dark-mode-switch { display: flex; align-items: center; gap: 10px; }
+.switch { position: relative; display: inline-block; width: 60px; height: 34px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+.slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; }
+input:checked + .slider { background-color: var(--cor-tema); }
+input:checked + .slider:before { transform: translateX(26px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+
+/* ---- Grupos de opções (Cor, Fonte, Tamanho, Idioma) ---- */
+.color-options,
+.typo-options,
+.font-size-options,
+.language-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+.color-options input[type="radio"],
+.typo-options input[type="radio"],
+.font-size-options input[type="radio"],
+.language-options input[type="radio"] {
+    display: none;
+}
+
+/* Cor */
+.color-options label {
+    cursor: pointer;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--cor-borda);
+    transition: transform 0.2s, border-color 0.2s;
+}
+.color-options input[type="radio"]:checked + label {
+    border-color: var(--cor-tema);
+    transform: scale(1.2);
+}
+.color-picker-label {
+    font-size: 24px; font-weight: bold; cursor: pointer; color: #888;
+    width: 30px; height: 30px; display: flex; justify-content: center; align-items: center;
+    border: 2px dashed var(--cor-borda); border-radius: 50%;
+}
+input[type="color"] { opacity: 0; width: 0; height: 0; }
+
+/* Tipografia, Tamanho, Idioma */
+.typo-options label,
+.font-size-options label,
+.language-options label {
+    padding: 8px 15px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+.typo-options input[type="radio"]:checked + label,
+.font-size-options input[type="radio"]:checked + label,
+.language-options input[type="radio"]:checked + label {
+    background-color: var(--cor-tema);
+    color: white;
+    border-color: var(--cor-tema);
+}
+
+/* ---- Área Usuário ---- */
+.user-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.user-area label {
+    font-weight: bold;
+    color: var(--cor-texto);
+}
+.user-area input {
+    padding: 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* ---- Área de Logo ---- */
+.logo-upload-area { border: 2px dashed var(--cor-borda); border-radius: 8px; padding: 20px; text-align: center; }
+#logo-upload-preview { max-width: 200px; margin-bottom: 15px; min-height: 50px; }
+.upload-button { background-color: var(--cor-tema); color: white; padding: 10px 20px; border-radius: 5px; cursor: pointer; display: inline-block; transition: background-color 0.3s; }
+.upload-button:hover { opacity: 0.9; }
+.logo-upload-area span { display: block; font-size: 12px; color: #888; margin-top: 10px; }
+#logo-upload { display: none; }
+
+/* ---- Botão Salvar ---- */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 40px;
+    background-color: var(--cor-tema);
+    color: white;
+    border: none; border-radius: 8px;
+    font-size: 16px; font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.2s;
+}
+button:hover { opacity: 0.9; }
+
+/* ---- Estilos do Modo Escuro ---- */
+body.dark-mode {
+    --cor-fundo: #121212;
+    --cor-texto: #f1f1f1;
+    --cor-container: #1e1e1e;
+    --cor-borda: #333;
+}
+
+/* ---- Responsividade básica ---- */
+@media (max-width: 768px) {
+    .app-container { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; justify-content: space-around; align-items: center; }
+    .sidebar-header { margin-bottom: 0; }
+    .sidebar-nav a { padding: 10px; margin-bottom: 0; }
+    .settings-area { padding: 20px; }
+}
